@@ -172,12 +172,9 @@ export function usePrayerTimes(): UsePrayerTimesResult {
   }, [calculateTimes]);
 
   const refresh = useCallback(async () => {
-    if (location) {
-      calculateTimes(location);
-    } else {
-      await loadLocation();
-    }
-  }, [location, calculateTimes, loadLocation]);
+    // Always reload from storage to pick up any changes from LocationSearch
+    await loadLocation();
+  }, [loadLocation]);
 
   // Load settings and location on mount
   useEffect(() => {
