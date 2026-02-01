@@ -1,12 +1,13 @@
-import React from "react";
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import MainTabNavigator from "@/navigation/MainTabNavigator";
-import ModalScreen from "@/screens/ModalScreen";
-import { useScreenOptions } from "@/hooks/useScreenOptions";
+import React from 'react';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import MainTabNavigator from '@/navigation/MainTabNavigator';
+import LocationSearchScreen from '@/screens/LocationSearchScreen';
+import { useScreenOptions } from '@/hooks/useScreenOptions';
 
 export type RootStackParamList = {
   Main: undefined;
-  Modal: undefined;
+  LocationSearch: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -22,11 +23,11 @@ export default function RootStackNavigator() {
         options={{ headerShown: false }}
       />
       <Stack.Screen
-        name="Modal"
-        component={ModalScreen}
+        name="LocationSearch"
+        component={LocationSearchScreen}
         options={{
-          presentation: "modal",
-          headerTitle: "Modal",
+          presentation: 'modal',
+          headerTitle: 'Select Location',
         }}
       />
     </Stack.Navigator>
